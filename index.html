@@ -1,618 +1,221 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>For My Beautiful Riri ❤️</title>
-
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 <style>
-
-/* GENERAL */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    font-family: 'Segoe UI', sans-serif;
-
-    background: linear-gradient(
-        135deg,
-        #ff8fab,
-        #ffb6cf,
-        #ffc2d1,
-        #ffe0e9
-    );
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    overflow-x: hidden;
-    padding: 30px 0;
-
-    color: rgb(12, 4, 4);
-}
-
-/* MAIN CONTAINER */
-
-.container {
-    width: 90%;
-    max-width: 540px;
-
-    padding: 40px 25px;
-
-    text-align: center;
-
-    background: rgba(128, 4, 4, 0.22);
-
-    border: 2px solid rgba(224, 78, 78, 0.6);
-
-    backdrop-filter: blur(15px);
-
-    border-radius: 35px;
-
-    box-shadow:
-        0 15px 50px rgba(190,40,90,0.2);
-
-    z-index: 5;
-}
-
-/* TITLE */
-
-.subtitle {
-    font-size: 14px;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-}
-
-h1 {
-    font-size: 40px;
-    margin: 20px 0;
-
-    text-shadow: 2px 3px 10px rgba(180,30,80,0.3);
-}
-
-/* HEART */
-
-.main-heart {
-    font-size: 95px;
-
-    display: inline-block;
-
-    animation: heartbeat 1.2s infinite;
-
-    filter: drop-shadow(0 5px 15px #ff4d85);
-}
-
-/* TEXT */
-
-.instruction {
-    font-size: 17px;
-    line-height: 1.8;
-    margin: 20px 0;
-}
-
-/* BUTTONS */
-
-.buttons {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-top: 25px;
-}
-
-button {
-    padding: 15px 30px;
-
-    border: none;
-    border-radius: 40px;
-
-    font-size: 16px;
-    font-weight: bold;
-
-    cursor: pointer;
-
-    transition: 0.3s;
-}
-
-button:hover {
-    transform: translateY(-5px) scale(1.05);
-}
-
-button:disabled {
-    opacity: 0.6;
-    cursor: default;
-}
-
-.yes-btn {
-    background: rgb(230, 77, 209);
-    color: #060304;
-
-    box-shadow: 0 5px 20px rgba(190,40,90,0.2);
-}
-
-.no-btn {
-    background: #ff477e;
-    color: white;
-    border: 1px solid rgb(242, 91, 181);
-}
-
-/* ANSWER */
-
-#answer {
-    margin-top: 25px;
-
-    font-size: 18px;
-    line-height: 1.8;
-
-    font-weight: bold;
-}
-
-/* LOVE LETTER */
-
-#loveMessage {
-    display: none;
-
-    margin-top: 30px;
-    padding: 25px 18px;
-
-    border-radius: 25px;
-
-    background: rgba(255,255,255,0.25);
-
-    line-height: 1.9;
-
-    animation: fadeIn 1.2s ease;
-}
-
-#loveMessage h2 {
-    font-size: 29px;
-    margin-bottom: 15px;
-}
-
-/* VIDEO */
-
-.video-section {
-    margin-top: 30px;
-}
-
-.video-section h3 {
-    font-size: 23px;
-    margin-bottom: 10px;
-}
-
-.video-section p {
-    margin-bottom: 20px;
-}
-
-.video-container {
-    width: 100%;
-    max-width: 325px;
-
-    aspect-ratio: 325 / 578;
-
-    margin: 0 auto;
-
-    border-radius: 20px;
-    overflow: hidden;
-
-    border: 3px solid rgb(26, 176, 189);
-
-    box-shadow:
-        0 8px 25px rgba(190,40,90,0.3);
-}
-
-.video-container iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-}
-
-/* SIGNATURE */
-
-.signature {
-    font-size: 21px;
-    font-weight: bold;
-    margin-top: 20px;
-}
-
-/* FOOTER */
-
-.footer {
-    margin-top: 30px;
-    font-size: 13px;
-}
-
-/* FLOATING HEARTS */
-
-.floating-heart {
-    position: fixed;
-    bottom: -50px;
-
-    pointer-events: none;
-
-    animation: floatUp linear forwards;
-
-    z-index: 1;
-}
-
-/* ANIMATIONS */
-
-@keyframes heartbeat {
-
-    0%, 100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.2);
-    }
-}
-
-@keyframes floatUp {
-
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-
-    15% {
-        opacity: 1;
-    }
-
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-@keyframes fadeIn {
-
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* MOBILE */
-
-@media(max-width: 480px) {
-
-    h1 {
-        font-size: 32px;
-    }
-
-    .main-heart {
-        font-size: 80px;
-    }
-
-    .container {
-        padding: 30px 18px;
-    }
-
-}
-
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:'Segoe UI',sans-serif;color:#4a0d20;padding:30px 0;display:flex;justify-content:center;align-items:flex-start;overflow-x:hidden;
+background:linear-gradient(135deg,#ff8fab,#ffb6cf,#ffc2d1,#ffe0e9,#ff9ec0);background-size:300% 300%;animation:bg 14s ease infinite}
+@keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.container{width:90%;max-width:540px;padding:40px 24px;text-align:center;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.7);backdrop-filter:blur(15px);border-radius:35px;box-shadow:0 15px 50px rgba(190,40,90,.25);z-index:5;margin:auto}
+.script{font-family:'Dancing Script',cursive,serif}
+.subtitle{font-size:13px;letter-spacing:5px;text-transform:uppercase}
+h1{font-size:64px;margin:6px 0;color:#d6246e;text-shadow:2px 3px 12px rgba(214,36,110,.35)}
+h2{font-size:30px;margin:10px 0;color:#c2185b}
+.main-heart{font-size:90px;display:inline-block;animation:beat 1.2s infinite;filter:drop-shadow(0 5px 15px #ff4d85)}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.instruction{font-size:17px;line-height:1.8;margin:14px 0}
+.buttons{display:flex;justify-content:center;align-items:center;gap:15px;flex-wrap:wrap;margin-top:25px;min-height:70px}
+button{padding:15px 30px;border:none;border-radius:40px;font-size:16px;font-weight:bold;cursor:pointer;transition:transform .25s,left .25s,top .25s}
+button:hover{transform:scale(1.07)}
+.yes-btn{background:linear-gradient(45deg,#ff2d75,#ff6fa5);color:#fff;box-shadow:0 5px 20px rgba(214,36,110,.5);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,45,117,.6)}50%{box-shadow:0 0 0 16px rgba(255,45,117,0)}}
+.no-btn{background:#fff;color:#c2185b;border:1px solid #ff8fab}
+#answer{margin-top:22px;font-size:18px;line-height:1.8;font-weight:bold}
+#special{display:none}
+.card{margin-top:26px;padding:24px 18px;border-radius:25px;background:rgba(255,255,255,.45);line-height:1.9;animation:fade 1s ease}
+@keyframes fade{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+#letter{font-size:18px;text-align:left;white-space:pre-wrap;min-height:60px}
+.cursor{display:inline-block;width:2px;background:#d6246e;animation:blink .8s infinite}
+@keyframes blink{50%{opacity:0}}
+.hidden{display:none}
+.counter{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.counter div{background:linear-gradient(160deg,#ff5c97,#d6246e);color:#fff;border-radius:16px;padding:10px 4px;width:72px;box-shadow:0 6px 16px rgba(214,36,110,.35)}
+.counter b{display:block;font-size:26px}
+.counter small{font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.reason{padding:16px 8px;border-radius:18px;background:#fff;color:#c2185b;font-size:15px;min-height:76px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(214,36,110,.2)}
+.reason.open{background:linear-gradient(160deg,#ff5c97,#d6246e);color:#fff;font-weight:600}
+.video-container{width:100%;max-width:325px;aspect-ratio:325/578;margin:14px auto 0;border-radius:20px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 25px rgba(190,40,90,.35)}
+.video-container iframe{width:100%;height:100%;border:none}
+.signature{font-size:34px;margin-top:10px;color:#d6246e;line-height:1.4}
+.footer{margin-top:26px;font-size:13px}
+#music{position:fixed;top:14px;right:14px;z-index:60;padding:10px 14px;display:none;background:#fff;font-size:18px}
+.floating-heart{position:fixed;bottom:-50px;pointer-events:none;animation:up linear forwards;z-index:1}
+@keyframes up{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+#boom{position:fixed;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;z-index:100;pointer-events:none}
+#boom .big{font-size:40vmin;filter:drop-shadow(0 0 40px #ff2d6f);animation:bh 2.6s ease-out forwards}
+#boom .txt{font-size:11vmin;color:#fff;text-shadow:0 4px 20px #d6004f;margin-top:-4vmin;animation:bt 2.6s ease-out forwards}
+@keyframes bh{0%{transform:scale(0);opacity:0}20%{transform:scale(1.3);opacity:1}35%{transform:scale(.95)}50%{transform:scale(1.15)}65%{transform:scale(1)}100%{transform:scale(1.1);opacity:0}}
+@keyframes bt{0%,20%{transform:scale(0);opacity:0}40%{transform:scale(1.1);opacity:1}85%{opacity:1}100%{opacity:0}}
+.spark{position:fixed;left:50%;top:50%;pointer-events:none;z-index:99;animation:sp 1.7s ease-out forwards}
+@keyframes sp{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.4) rotate(var(--r));opacity:0}}
+.flash{position:fixed;inset:0;background:#fff;z-index:98;pointer-events:none;animation:fl .6s forwards}
+@keyframes fl{from{opacity:.85}to{opacity:0}}
+@media(max-width:480px){h1{font-size:52px}.main-heart{font-size:78px}.counter div{width:62px}#letter{font-size:17px}}
 </style>
 </head>
-
-
 <body>
-
-
-<!-- MAIN WEBSITE -->
+<button id="music" onclick="toggleMusic()">🔊</button>
 
 <div class="container">
+  <div class="subtitle">A Special Message For</div>
+  <h1 class="script">Riri</h1>
+  <div class="main-heart">❤️</div>
 
-    <div class="subtitle">
-        A Special Message For
+  <div id="intro">
+    <div class="instruction"><h2 class="script">Hey Riri 🥺💕</h2>I made something just for you...</div>
+    <h2 class="script">Do you want to know something? 💌</h2>
+    <p class="instruction">Do you want to know how much I love you? ❤️</p>
+    <div class="buttons" id="btns">
+      <button class="yes-btn" id="yesBtn" onclick="sayYes()">YES ❤️</button>
+      <button class="no-btn" id="noBtn" onmouseenter="dodge()" ontouchstart="dodge(event)" onclick="dodge()">NO 🥺</button>
+    </div>
+  </div>
+
+  <div id="answer"></div>
+
+  <div id="special">
+    <div class="card">
+      <h2 class="script">Dear Riri ❤️</h2>
+      <div id="letter"></div><span class="cursor" id="cur">&nbsp;</span>
     </div>
 
-    <h1></h1>
-
-    <div class="main-heart">
-        ❤️
+    <div class="card hidden" id="cTime">
+      <h2 class="script">Our time together ⏳</h2>
+      <div class="counter" id="counter"></div>
+      <p style="margin-top:10px;font-size:14px">and every second is my favorite 💕</p>
     </div>
 
-    <p class="instruction">
-
-        <h1>Hey RiRi  🥺💕</h1><br><br>
-
-        But first, I want to ask you something...
-
-    </p>
-
-
-    <!-- QUESTION -->
-
-    <h2>
-        Riri, do you want to know something? 💌
-    </h2>
-
-    <p class="instruction">
-
-        Do you want to know how much I love you? ❤️
-
-    </p>
-
-
-    <!-- YES / NO BUTTONS -->
-
-    <div class="buttons">
-
-        <button
-            class="yes-btn"
-            onclick="sayYes()">
-
-            YES ❤️
-
-        </button>
-
-        <button
-            class="no-btn"
-            onclick="sayNo()">
-
-            NO 🥺
-
-        </button>
-
+    <div class="card hidden" id="cWhy">
+      <h2 class="script">Why I love you 💗</h2>
+      <p style="font-size:14px">Tap each heart 👇</p>
+      <div class="reasons" id="reasons"></div>
     </div>
 
-
-    <!-- ANSWER -->
-
-    <div id="answer"></div>
-
-
-    <!-- LOVE LETTER -->
-
-    <div id="loveMessage">
-
-        <h2>Dear Riri ❤️</h2>
-
-        I don't know how to explain
-        how special you are to me.
-
-        <br><br>
-
-        Every smile from you makes
-        my day brighter.
-
-        <br><br>
-
-        my favorite person,
-        and my sweetest dream. 🌹
-
-        <br><br>
-
-        No matter how difficult life becomes,
-        I want to stay by your side.
-
-        <br><br>
-
-        I don't need a perfect world.
-        I just want you in my world. ❤️
-
-
-        <!-- TIKTOK VIDEO -->
-
-        <div class="video-section">
-
-            <h3>
-                A Special Video For You 💕
-            </h3>
-
-            <p>
-                Every moment with you is special to me ❤️
-            </p>
-
-            <div class="video-container">
-
-                <iframe
-                    src="https://www.tiktok.com/player/v1/7700461298810670357?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1"
-                    title="A special video for Riri"
-                    allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-                    allowfullscreen
-                    loading="lazy">
-                </iframe>
-
-            </div>
-
-        </div>
-
-
-        <!-- PERSONAL MESSAGE -->
-
-        <div class="signature">
-
-            lerb Riri  ❤️
-
-            <br>
-
-            Jmuah Jmuah 😘💋
-
-            <br><br>
-
-            Forever Yours 💗
-
-        </div>
-
+    <div class="card hidden" id="cVid">
+      <h2 class="script">A Special Video For You 💕</h2>
+      <p>Every moment with you is special to me ❤️</p>
+      <div class="video-container" id="videoBox"></div>
     </div>
 
-
-    <div class="footer">
-
-       Rii♡
-
+    <div class="card hidden" id="cEnd">
+      <div class="script" style="font-size:30px">I love you, Riri 💖</div>
+      <div class="signature script">lerb Riri ❤️<br>Jmuah Jmuah 😘💋<br>Forever Yours 💗</div>
     </div>
+  </div>
 
+  <div class="footer">Rii♡</div>
 </div>
 
-
-
-<!-- JAVASCRIPT -->
+<div id="boom"><div class="big">❤️</div><div class="txt script">I love you Riri!</div></div>
 
 <script>
+/* ====== EDIT THESE ====== */
+const START = new Date("2025-01-01T00:00:00");   // the day your story started
+const VIDEO = "https://www.tiktok.com/player/v1/7700461298810670357?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1";
+const LETTER = "I don't know how to explain how special you are to me.\n\nEvery smile from you makes my day brighter.\n\nYou are my favorite person, and my sweetest dream. 🌹\n\nNo matter how difficult life becomes, I want to stay by your side.\n\nI don't need a perfect world. I just want you in my world. ❤️";
+const REASONS = ["Your beautiful smile 😊","The way you care for me 🤗","You make me laugh 😂","You feel like home 🏡","Just because you are YOU 💖","You make every day better ☀️"];
+/* ======================== */
 
+let ctx=null, musicOn=true, musicTimer=null;
 
-// WHEN SHE CLICKS YES
+function tone(f,s,d,type,v){const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+s;
+ o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.25,t+.02);
+ g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d+.05)}
 
-function sayYes() {
-
-    const answer =
-        document.getElementById("answer");
-
-    const love =
-        document.getElementById("loveMessage");
-
-    answer.innerHTML =
-
-        "Awwww! You said YES! 🥺❤️<br>" +
-        "You make me so happy, Riri! 💋";
-
-    love.style.display = "block";
-
-    createLoveExplosion();
-
-    setTimeout(() => {
-
-        love.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
-
-    }, 300);
-
-
-    // DISABLE BUTTONS
-
-    document.querySelectorAll(".buttons button")
-        .forEach(button => {
-
-            button.disabled = true;
-
-        });
-
+function sounds(){
+ try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume();
+  const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(150,ctx.currentTime);
+  o.frequency.exponentialRampToValueAtTime(40,ctx.currentTime+.5);g.gain.setValueAtTime(.9,ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.6);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.7);
+  [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,.35+i*.14,.5,"triangle",.3));
+  tone(1318.5,1.1,.3,"sine",.25);tone(1318.5,1.4,.4,"sine",.25);}catch(e){}
+ try{const u=new SpeechSynthesisUtterance("I love you Riri");u.rate=.9;u.pitch=1.3;setTimeout(()=>speechSynthesis.speak(u),900)}catch(e){}
+ if(navigator.vibrate)navigator.vibrate([200,100,200,100,400]);
 }
 
+/* soft music-box melody loop */
+function startMusic(){
+ const m=[659.25,783.99,880,783.99,659.25,587.33,523.25,587.33,659.25,0,523.25,0,587.33,659.25,587.33,0];
+ let i=0;clearInterval(musicTimer);
+ musicTimer=setInterval(()=>{if(!musicOn||!ctx)return;const f=m[i++%m.length];if(f){tone(f,0,1.4,"sine",.12);tone(f/2,0,1.4,"triangle",.05)}},520);
+ document.getElementById("music").style.display="block";
+}
+function toggleMusic(){musicOn=!musicOn;document.getElementById("music").textContent=musicOn?"🔊":"🔇"}
 
-
-// WHEN SHE CLICKS NO
-
-function sayNo() {
-
-    const answer =
-        document.getElementById("answer");
-
-    answer.innerHTML =
-
-        "Are you sure, Riri? 🥺💔<br>" +
-        "I prepared something special for you!<br>" +
-        "Please give me one chance. ❤️";
-
-    createHeart();
-
+function boom(){
+ const b=document.getElementById("boom");b.style.display="flex";setTimeout(()=>b.style.display="none",2700);
+ const f=document.createElement("div");f.className="flash";document.body.appendChild(f);setTimeout(()=>f.remove(),700);
+ const e=["❤️","💕","💗","💖","💘","💋","🌹","✨"];
+ for(let i=0;i<45;i++){const s=document.createElement("div");s.className="spark";s.textContent=e[Math.random()*e.length|0];
+  const a=Math.random()*6.283,d=150+Math.random()*Math.max(innerWidth,innerHeight)*.5;
+  s.style.setProperty("--dx",Math.cos(a)*d+"px");s.style.setProperty("--dy",Math.sin(a)*d+"px");
+  s.style.setProperty("--r",(Math.random()*720-360)+"deg");s.style.fontSize=(20+Math.random()*40)+"px";
+  document.body.appendChild(s);setTimeout(()=>s.remove(),1800)}
 }
 
+function heart(n){const h=document.createElement("div");h.className="floating-heart";
+ h.textContent=["❤️","💕","💗","💖","🌸","💘"][Math.random()*6|0];h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=((n?20:15)+Math.random()*30)+"px";h.style.animationDuration=(n?2:4)+Math.random()*(n?3:5)+"s";
+ document.body.appendChild(h);setTimeout(()=>h.remove(),9000)}
+setInterval(heart,450);
 
-
-// FLOATING HEARTS
-
-function createHeart() {
-
-    const heart =
-        document.createElement("div");
-
-    heart.className = "floating-heart";
-
-    const hearts = [
-        "❤️",
-        "💕",
-        "💗",
-        "💖",
-        "🌸",
-        "💘"
-    ];
-
-    heart.innerHTML =
-        hearts[Math.floor(Math.random() * hearts.length)];
-
-    heart.style.left =
-        Math.random() * 100 + "vw";
-
-    heart.style.fontSize =
-        (15 + Math.random() * 30) + "px";
-
-    heart.style.animationDuration =
-        (4 + Math.random() * 5) + "s";
-
-    document.body.appendChild(heart);
-
-    setTimeout(() => {
-
-        heart.remove();
-
-    }, 9000);
-
+/* runaway NO */
+let noCount=0;
+const noTexts=["NO 🥺","Are you sure? 💔","Try again 😘","Can't catch me! 🏃‍♀️","Just say YES 🥰","Pleaseee 🥺"];
+function dodge(e){
+ if(e)e.preventDefault();
+ const b=document.getElementById("noBtn"),y=document.getElementById("yesBtn");noCount++;
+ b.textContent=noTexts[noCount%noTexts.length];
+ b.style.position="fixed";
+ b.style.left=Math.max(10,Math.random()*(innerWidth-b.offsetWidth-20))+"px";
+ b.style.top=Math.max(10,Math.random()*(innerHeight-b.offsetHeight-20))+"px";
+ y.style.transform="scale("+Math.min(1+noCount*.12,1.9)+")";y.style.margin=(noCount*3)+"px";
+ document.getElementById("answer").innerHTML="Pretty please, Riri? 🥺💕";heart(1);
 }
 
+/* typewriter */
+function typeLetter(){return new Promise(res=>{
+ const el=document.getElementById("letter");let i=0;
+ (function t(){el.textContent=LETTER.slice(0,++i);
+  if(i<LETTER.length)setTimeout(t,/[.,\n]/.test(LETTER[i-1])?220:45);else{document.getElementById("cur").remove();res()}})();
+})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function show(id){const e=document.getElementById(id);e.classList.remove("hidden");e.scrollIntoView({behavior:"smooth",block:"center"})}
 
+function buildCounter(){
+ const c=document.getElementById("counter");
+ function up(){let s=Math.max(0,Math.floor((Date.now()-START)/1000));
+  const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);s%=60;
+  c.innerHTML=[[d,"Days"],[h,"Hours"],[m,"Min"],[s,"Sec"]].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join("")}
+ up();setInterval(up,1000)}
 
-// HEART EXPLOSION
+function buildReasons(){
+ const r=document.getElementById("reasons");
+ REASONS.forEach(t=>{const d=document.createElement("div");d.className="reason";d.style.cursor="pointer";d.textContent="💗 Tap me";
+  d.onclick=()=>{d.textContent=t;d.classList.add("open");heart(1)};r.appendChild(d)})}
 
-function createLoveExplosion() {
-
-    for (let i = 0; i < 40; i++) {
-
-        const heart =
-            document.createElement("div");
-
-        heart.className = "floating-heart";
-
-        heart.innerHTML = "❤️";
-
-        heart.style.left =
-            Math.random() * 100 + "vw";
-
-        heart.style.fontSize =
-            (20 + Math.random() * 30) + "px";
-
-        heart.style.animationDuration =
-            (2 + Math.random() * 3) + "s";
-
-        document.body.appendChild(heart);
-
-        setTimeout(() => {
-
-            heart.remove();
-
-        }, 5000);
-
-    }
-
+async function sayYes(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("noBtn").style.display="none";
+ sounds();boom();for(let i=0;i<40;i++)heart(1);
+ document.getElementById("answer").innerHTML="Awwww! You said YES! 🥺❤️<br>You make me so happy, Riri! 💋";
+ await wait(2800);startMusic();
+ document.getElementById("special").style.display="block";
+ document.getElementById("special").scrollIntoView({behavior:"smooth"});
+ await typeLetter();await wait(800);
+ buildCounter();show("cTime");await wait(2500);
+ buildReasons();show("cWhy");await wait(3500);
+ const f=document.createElement("iframe");f.src=VIDEO;f.title="A special video for Riri";
+ f.allow="autoplay; fullscreen; encrypted-media; picture-in-picture";f.allowFullscreen=true;
+ document.getElementById("videoBox").appendChild(f);
+ show("cVid");await wait(4000);
+ show("cEnd");boom();for(let i=0;i<30;i++)heart(1);
 }
-
-
-
-// START FLOATING HEARTS
-
-setInterval(createHeart, 450);
-
-
 </script>
-
 </body>
-    
 </html>
